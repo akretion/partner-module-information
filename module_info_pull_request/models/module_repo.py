@@ -68,10 +68,10 @@ class ModuleRepo(models.Model):
                     # stop as this PR have been already processed
                     break
                 if not new_last_updated:
-                    new_last_update = naive_dt(pr.updated_at)
+                    new_last_updated = naive_dt(pr.updated_at)
                 self._create_or_update_pr(pr)
             if new_last_updated:
-                repo.date_last_updated = new_last_update
+                repo.date_last_updated = new_last_updated
 
     def import_pr_number(self, number):
         self.ensure_one()
@@ -81,6 +81,7 @@ class ModuleRepo(models.Model):
         return self._create_or_update_pr(gh_pr)
 
     def _create_or_update_pr(self, gh_pr):
+        _logger.info("Fech PR %s %s", self.name, gh_pr.number)
         self.ensure_one()
         pr_obj = self.env["pull.request"]
         pr = pr_obj.search([("number", "=", gh_pr.number), ("repo_id", "=", self.id)])
