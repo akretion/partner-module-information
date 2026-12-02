@@ -47,6 +47,7 @@ class ModulePartner(models.Model):
         store=True,
     )
 
+    @api.depends("module_id.module_version_ids.version_id", "version_id")
     def _compute_module_version_id(self):
         for record in self:
             record.module_version_id = record.module_id.module_version_ids.filtered(
