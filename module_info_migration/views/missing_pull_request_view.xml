@@ -3,15 +3,53 @@
     <record id="missing_pull_request_view_tree" model="ir.ui.view">
         <field name="model">missing.pull.request</field>
         <field name="arch" type="xml">
-            <list>
-                <field name="organization" />
+            <list create="0" decoration-muted="state in ('ignore', 'useless')">
+                <field name="organization" optional="hide" />
                 <field name="repo_id" />
+                <field name="module_ids" widget="many2many_tags" optional="show" />
                 <field name="src_version_id" />
                 <field name="target_version_id" />
                 <field name="pr_id" />
                 <field name="url" widget="url" />
-                <field name="missing_commits" />
-                <field name="state" />
+                <field name="missing_commits" optional="hide" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-warning="state == 'to_analyse'"
+                    decoration-info="state == 'todo'"
+                />
+                <button
+                    name="set_to_analyse"
+                    type="object"
+                    string="To Analyse"
+                    icon="fa-search"
+                    class="btn-link"
+                    invisible="state == 'to_analyse'"
+                />
+                <button
+                    name="set_todo"
+                    type="object"
+                    string="Todo"
+                    icon="fa-calendar"
+                    class="btn-link"
+                    invisible="state == 'todo'"
+                />
+                <button
+                    name="set_ignore"
+                    type="object"
+                    string="Drop"
+                    icon="fa-ban"
+                    class="btn-link text-danger"
+                    invisible="state == 'ignore'"
+                />
+                <button
+                    name="set_useless"
+                    type="object"
+                    string="Useless"
+                    icon="fa-eraser"
+                    class="btn-link text-warning"
+                    invisible="state == 'useless'"
+                />
             </list>
         </field>
     </record>
@@ -19,15 +57,57 @@
     <record id="missing_pull_request_view_form" model="ir.ui.view">
         <field name="model">missing.pull.request</field>
         <field name="arch" type="xml">
-            <form string="Missing Pull Request">
-                <field name="organization" />
-                <field name="repo_id" />
-                <field name="src_version_id" />
-                <field name="target_version_id" />
-                <field name="pr_id" />
-                <field name="url" widget="url" />
-                <field name="missing_commits" />
-                <field name="state" />
+            <form string="Missing Pull Request" create="0">
+                <header>
+                    <button
+                        name="set_to_analyse"
+                        type="object"
+                        string="To Analyse"
+                        invisible="state == 'to_analyse'"
+                    />
+                    <button
+                        name="set_todo"
+                        type="object"
+                        string="Todo"
+                        class="btn-primary"
+                        invisible="state == 'todo'"
+                    />
+                    <button
+                        name="set_ignore"
+                        type="object"
+                        string="Drop"
+                        invisible="state == 'ignore'"
+                    />
+                    <button
+                        name="set_useless"
+                        type="object"
+                        string="Useless"
+                        invisible="state == 'useless'"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="to_analyse,todo"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="pr_id" />
+                            <field name="title" />
+                            <field name="url" widget="url" />
+                            <field name="module_ids" widget="many2many_tags" />
+                        </group>
+                        <group>
+                            <field name="organization" />
+                            <field name="repo_id" />
+                            <field name="src_version_id" />
+                            <field name="target_version_id" />
+                        </group>
+                    </group>
+                    <separator string="Missing Commits" />
+                    <field name="missing_commits" nolabel="1" />
+                </sheet>
             </form>
         </field>
     </record>
@@ -38,10 +118,39 @@
             <search string="Missing Pull Request">
                 <field name="organization" />
                 <field name="repo_id" />
+                <field name="module_ids" />
                 <field name="src_version_id" />
                 <field name="target_version_id" />
                 <field name="pr_id" />
                 <field name="state" />
+                <filter
+                    name="to_process"
+                    string="To Process"
+                    domain="[('state', 'in', ('to_analyse', 'todo'))]"
+                />
+                <filter
+                    name="to_analyse"
+                    string="To Analyse"
+                    domain="[('state', '=', 'to_analyse')]"
+                />
+                <filter name="todo" string="Todo" domain="[('state', '=', 'todo')]" />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_by_repo"
+                        string="Repo"
+                        context="{'group_by': 'repo_id'}"
+                    />
+                    <filter
+                        name="group_by_target_version"
+                        string="Target Version"
+                        context="{'group_by': 'target_version_id'}"
+                    />
+                    <filter
+                        name="group_by_state"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                </group>
             </search>
         </field>
     </record>
@@ -53,7 +162,7 @@
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="missing_pull_request_view_search" />
         <field name="domain">[]</field>
-        <field name="context">{}</field>
+        <field name="context">{"search_default_to_process": 1}</field>
     </record>
 
     <menuitem

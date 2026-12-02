@@ -1,0 +1,638 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* module_info_migration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 18:31+0000\n"
+"PO-Revision-Date: 2026-12-01 18:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "<span class=\"o_migration_tile_label\">Migration</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "<span class=\"o_migration_tile_label\">Modules</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "<span class=\"o_migration_tile_label\">Pull Requests</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "<span class=\"o_migration_tile_label\">To watch</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.edit_project
+msgid "<span class=\"o_stat_text\">Migrated</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "<span class=\"o_stat_text\">Migration PR</span>"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "<span class=\"o_stat_text\">Tasks</span>"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-javascript
+#: code:addons/module_info_migration/static/src/migration_pr_bar/migration_pr_bar.esm.js:0
+msgid "Approved"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_pr_approved_count
+msgid "Approved Migration PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_module_version
+msgid "Available module in a specific Odoo version"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__project_task__migration_health__blocked
+msgid "Blocked"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Blocked Migration"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_task_creator_form_view
+msgid "Cancel"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Commits without PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_task_creator_form_view
+msgid "Confirm"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.actions.act_window,name:module_info_migration.module_task_creator_action
+msgid "Create Project Tasks"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__create_uid
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__create_date
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__display_name
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__done
+msgid "Done"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_tree
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Drop"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__missing_pull_request__state__ignore
+msgid "Drop this code"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "Hide Obsolete"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__id
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__id
+msgid "ID"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__project_task__migration_health__ongoing
+msgid "In Progress"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__project_task__migration_health__review
+msgid "In Review"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-javascript
+#: code:addons/module_info_migration/static/src/migration_pr_bar/migration_pr_bar.esm.js:0
+msgid "In review"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_project__is_migration_project
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__is_migration_project
+msgid "Is Migration Project"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__write_uid
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__write_date
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_module_repo
+msgid "List of all module repository"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-javascript
+#: code:addons/module_info_migration/static/src/migration_pr_bar/migration_pr_bar.esm.js:0
+msgid "Merged"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_pr_merged_count
+msgid "Merged Migration PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__project_task__migration_health__done
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "Migrated"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_res_partner__migrated_module_nbr
+#: model:ir.model.fields,field_description:module_info_migration.field_res_users__migrated_module_nbr
+msgid "Migrated Module Nbr"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_project__migration_module_done_count
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__module_done_count
+msgid "Migrated Modules"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_module_partner_kanban
+msgid "Migration"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/project_project.py:0
+msgid "Migration - %s"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_health
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Migration Health"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/module_partner.py:0
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__migration_pr_ids
+msgid "Migration PR"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-javascript
+#: code:addons/module_info_migration/static/src/migration_pr_bar/migration_pr_bar.esm.js:0
+msgid "Migration PR Progress"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__migration_pr_state
+msgid "Migration PR State"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_pr_review_count
+msgid "Migration PR in Review"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/pull_request.py:0
+msgid "Migration PR merged:"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_pr_need_fix_count
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Migration PR to Fix"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__project_id
+#: model:ir.model.fields,field_description:module_info_migration.field_res_partner__migration_project_id
+#: model:ir.model.fields,field_description:module_info_migration.field_res_users__migration_project_id
+msgid "Migration Project"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__migration_status
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "Migration Status"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Migration in Review"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Migration not Done"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.actions.server,name:module_info_migration.ir_cron_recompute_migration_health_ir_actions_server
+msgid "Migration: recompute task health"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__missing_commit
+msgid "Missing Commit"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__missing_commit_html
+msgid "Missing Commit Html"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.actions.act_window,name:module_info_migration.missing_pull_request_action
+#: model:ir.ui.menu,name:module_info_migration.missing_pull_request_menu
+msgid "Missing Commit Pull Request"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__missing_commits
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Missing Commits"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/module_partner.py:0
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "Missing PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__missing_pr_todo_count
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__missing_pr_todo_count
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Missing PR to process"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_information__missing_pr_ids
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__missing_pr_ids
+#: model:ir.model.fields,field_description:module_info_migration.field_module_repo__missing_pr_ids
+#: model:ir.model.fields,field_description:module_info_migration.field_module_version__missing_pr_ids
+#: model:ir.model.fields,field_description:module_info_migration.field_pull_request__missing_pr_ids
+msgid "Missing Pr"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_missing_pull_request
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "Missing Pull Request"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__module_ids
+msgid "Module"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_module_information
+msgid "Module Information and availability"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_task_creator_form_view
+msgid "Module Task Creator"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_project_project__migration_module_count
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__module_count
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__module_partner_ids
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_tree2
+msgid "Modules"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/project_task.py:0
+msgid "Modules - %s"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_module_partner
+msgid "Modules used by partner"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/module_partner.py:0
+msgid "No known migration PR for this module."
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__obsolete
+msgid "Obsolete"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_information__obsolete_version_id
+msgid "Obsolete Version"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__ongoing_pr
+msgid "Ongoing"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_search_form
+msgid "Ongoing Migration PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "Ongoing PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_tree_view
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "Open PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_tree_view
+msgid "Open Tasks"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__organization
+msgid "Organization Name"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__planned
+msgid "Planned"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__port_commits
+msgid "Ported (missing commit)"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__pr_id
+msgid "Pr"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_project_project
+msgid "Project"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/project_task.py:0
+#: model:ir.model,name:module_info_migration.model_pull_request
+#: model:ir.model.fields,field_description:module_info_migration.field_project_task__migration_pr_count
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_tree2
+msgid "Pull Requests"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "Remaining"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__repo_id
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "Repo"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/models/module_partner.py:0
+msgid ""
+"Several Pull are open \n"
+": %s"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/wizard/module_task_creator.py:0
+msgid "Some module already have a task"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__src_version_id
+msgid "Src Version"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__state
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "State"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__target_version_id
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "Target Version"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_res_partner__target_odoo_version_id
+#: model:ir.model.fields,field_description:module_info_migration.field_res_users__target_odoo_version_id
+msgid "Target version"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_project_task
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "Task"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_task_creator__task_name
+msgid "Task Name"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_module_partner__task_ids
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Tasks"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,help:module_info_migration.field_module_information__obsolete_version_id
+msgid ""
+"The version indicated here and all version after that will be considered "
+"obsolete. The migration status will take it into account"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__title
+msgid "Title"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__missing_pull_request__state__to_analyse
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_tree
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "To Analyse"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__project_task__migration_health__to_fix
+msgid "To Fix"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_search_view
+msgid "To Plan"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+msgid "To Process"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-javascript
+#: code:addons/module_info_migration/static/src/migration_pr_bar/migration_pr_bar.esm.js:0
+msgid "To fix"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__missing_pull_request__state__todo
+#: model:ir.model.fields.selection,name:module_info_migration.selection__module_partner__migration_status__todo
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_search
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_tree
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Todo"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields,field_description:module_info_migration.field_missing_pull_request__url
+msgid "Url"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_form
+#: model_terms:ir.ui.view,arch_db:module_info_migration.missing_pull_request_view_tree
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_partner_view_form
+msgid "Useless"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model.fields.selection,name:module_info_migration.selection__missing_pull_request__state__useless
+msgid "Useless linting"
+msgstr ""
+
+#. module: module_info_migration
+#: model:ir.model,name:module_info_migration.model_module_task_creator
+msgid "Wizard to create task in mass from the module of a partner"
+msgstr ""
+
+#. module: module_info_migration
+#. odoo-python
+#: code:addons/module_info_migration/wizard/module_task_creator.py:0
+msgid "You should create task for one partner at a time"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "in review"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "missing PR"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.module_task_creator_form_view
+msgid "or"
+msgstr ""
+
+#. module: module_info_migration
+#: model_terms:ir.ui.view,arch_db:module_info_migration.view_task_form2
+msgid "to fix"
+msgstr ""

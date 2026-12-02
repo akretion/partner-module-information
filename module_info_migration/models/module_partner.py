@@ -7,14 +7,14 @@ _logger = logging.getLogger(__name__)
 
 
 HTML_TEMPLATE = """
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<table class="table table-sm table-striped table-bordered">
   <thead>
-    <tr style="border:1px solid black;">
-      <th style="border:1px solid black;">id</th>
-      <th style="border:1px solid black;">url</th>
-      <th style="border:1px solid black;">author</th>
-      <th style="border:1px solid black;">title</th>
-      <th style="border:1px solid black;">missing_commit</th>
+    <tr>
+      <th>id</th>
+      <th>url</th>
+      <th>author</th>
+      <th>title</th>
+      <th>missing_commit</th>
     </tr>
   </thead>
   <tbody>
@@ -25,13 +25,16 @@ HTML_TEMPLATE = """
 
 ROW_TEMPLATE = """
     <tr>
-      <td style="border:1px solid black;">{id}</td>
-      <td style="border:1px solid black;"><a href="{url}">{url}</a></td>
-      <td style="border:1px solid black;">{author}</td>
-      <td style="border:1px solid black;">{title}</td>
-      <td style="border:1px solid black;">{missing_commits}</td>
+      <td>{id}</td>
+      <td><a href="{url}" target="_blank">{url}</a></td>
+      <td>{author}</td>
+      <td>{title}</td>
+      <td><code>{missing_commits}</code></td>
     </tr>
 """
+
+DONE_MIGRATION_STATUS = ("done", "obsolete")
+OPEN_MISSING_PR_STATES = ("to_analyse", "todo")
 
 
 class ModulePartner(models.Model):
@@ -67,6 +70,24 @@ class ModulePartner(models.Model):
         string="Missing Pr",
         compute="_compute_missing_pr_ids",
     )
+    missing_pr_todo_count = fields.Integer(
+        string="Missing PR to process",
+        compute="_compute_missing_pr_todo_count",
+    )
+    migration_pr_ids = fields.Many2many(
+        comodel_name="pull.request",
+        string="Migration PR",
+        compute="_compute_migration_pr_ids",
+    )
+    migration_pr_state = fields.Selection(
+        selection="_selection_migration_pr_state",
+        string="Migration PR State",
+        compute="_compute_migration_pr_ids",
+    )
+
+    @api.model
+    def _selection_migration_pr_state(self):
+        return self.env["pull.request"]._fields["state"].selection
 
     @api.depends("module_version_id.missing_pr_ids")
     def _compute_missing_pr_ids(self):
@@ -75,6 +96,33 @@ class ModulePartner(models.Model):
                 lambda s, record=record: s.target_version_id
                 == record.partner_id.target_odoo_version_id
             )
+
+    @api.depends("missing_pr_ids")
+    def _compute_missing_pr_todo_count(self):
+        for record in self:
+            record.missing_pr_todo_count = len(
+                record.missing_pr_ids.filtered(
+                    lambda s: s.state in OPEN_MISSING_PR_STATES
+                )
+            )
+
+    @api.depends("module_id", "partner_id.target_odoo_version_id")
+    def _compute_migration_pr_ids(self):
+        pulls = self.env["pull.request"].search(
+            [
+                ("module_ids", "in", self.module_id.ids),
+                ("version_id", "in", self.partner_id.target_odoo_version_id.ids),
+            ],
+            order="id desc",
+        )
+        for record in self:
+            record_pulls = pulls.filtered(
+                lambda s, record=record: s.version_id
+                == record.partner_id.target_odoo_version_id
+                and record.module_id in s.module_ids
+            )
+            record.migration_pr_ids = record_pulls
+            record.migration_pr_state = record_pulls[:1].state
 
     @api.depends("module_version_id.migrations")
     def _compute_missing_commit(self):
@@ -203,3 +251,26 @@ class ModulePartner(models.Model):
             )
         action["context"] = context
         return action
+
+    def _get_migration_action(self, res_model, records, name, context=None):
+        return {
+            "type": "ir.actions.act_window",
+            "name": name,
+            "res_model": res_model,
+            "view_mode": "list,form",
+            "domain": [("id", "in", records.ids)],
+            "context": dict(context or {}, create=False),
+        }
+
+    def action_open_migration_pr(self):
+        return self._get_migration_action(
+            "pull.request", self.migration_pr_ids, _("Migration PR")
+        )
+
+    def action_open_missing_pr(self):
+        return self._get_migration_action(
+            "missing.pull.request",
+            self.missing_pr_ids,
+            _("Missing PR"),
+            context={"search_default_to_process": 1},
+        )

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="module_info_migration.MigrationPrBarField">
+        <div
+            t-if="total"
+            class="o_progressbar o_migration_pr_bar w-100 d-flex align-items-center"
+            t-att-title="tooltip"
+        >
+            <div class="o_progress d-flex align-middle overflow-hidden">
+                <t t-foreach="segments" t-as="segment" t-key="segment.key">
+                    <div
+                        t-if="segment.count"
+                        t-attf-class="h-100 bg-{{ segment.color }}"
+                        t-att-style="segmentStyle(segment)"
+                    />
+                </t>
+            </div>
+            <div class="o_progressbar_value d-flex">
+                <span class="mx-1" t-esc="mergedCount" />
+                /
+                <span class="mx-1" t-esc="total" />
+            </div>
+        </div>
+    </t>
+</templates>

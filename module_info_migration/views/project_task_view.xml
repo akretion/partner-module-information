@@ -4,31 +4,269 @@
         <field name="model">project.task</field>
         <field name="inherit_id" ref="project.view_task_form2" />
         <field name="arch" type="xml">
+            <xpath expr="//widget[@name='web_ribbon']" position="after">
+                <widget
+                    name="web_ribbon"
+                    title="Migrated"
+                    bg_color="text-bg-success"
+                    invisible="not active or migration_health != 'done'"
+                />
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div
+                    class="o_migration_summary d-flex flex-wrap align-items-stretch gap-2 mb-3"
+                    invisible="not is_migration_project or not module_count"
+                >
+                    <div class="o_migration_tile">
+                        <span class="o_migration_tile_label">Migration</span>
+                        <field
+                            name="migration_health"
+                            widget="badge"
+                            decoration-success="migration_health == 'done'"
+                            decoration-info="migration_health == 'ongoing'"
+                            decoration-primary="migration_health == 'review'"
+                            decoration-warning="migration_health == 'to_fix'"
+                            decoration-danger="migration_health == 'blocked'"
+                        />
+                    </div>
+                    <button
+                        name="action_open_migration_modules"
+                        type="object"
+                        class="o_migration_tile btn"
+                    >
+                        <span class="o_migration_tile_label">Modules</span>
+                        <field
+                            name="module_done_count"
+                            widget="progressbar"
+                            options="{'max_value': 'module_count'}"
+                        />
+                    </button>
+                    <button
+                        name="action_open_migration_pr"
+                        type="object"
+                        class="o_migration_tile btn"
+                        invisible="not migration_pr_count"
+                    >
+                        <span class="o_migration_tile_label">Pull Requests</span>
+                        <field name="migration_pr_count" widget="migration_pr_bar" />
+                    </button>
+                    <div
+                        class="o_migration_tile o_migration_tile_alerts"
+                        invisible="not migration_pr_need_fix_count and not migration_pr_review_count and not missing_pr_todo_count"
+                    >
+                        <span class="o_migration_tile_label">To watch</span>
+                        <div class="d-flex flex-wrap gap-1">
+                            <span
+                                class="badge rounded-pill text-bg-warning"
+                                invisible="not migration_pr_need_fix_count"
+                            >
+                                <i class="fa fa-wrench me-1" />
+                                <field name="migration_pr_need_fix_count" /> to fix
+                            </span>
+                            <span
+                                class="badge rounded-pill text-bg-primary"
+                                invisible="not migration_pr_review_count"
+                            >
+                                <i class="fa fa-eye me-1" />
+                                <field name="migration_pr_review_count" /> in review
+                            </span>
+                            <button
+                                name="action_open_missing_pr"
+                                type="object"
+                                class="badge rounded-pill text-bg-secondary border-0"
+                                invisible="not missing_pr_todo_count"
+                            >
+                                <i class="fa fa-code-fork me-1" />
+                                <field name="missing_pr_todo_count" /> missing PR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
             <page name="extra_info" position="after">
                 <page
                     name="modules"
                     string="Modules"
                     invisible="not is_migration_project"
                 >
-                    <group>
-                        <field name="is_migration_project" invisible="1" />
-                        <field name="module_partner_ids" nolabel="1" colspan="2">
-                            <list>
-                                <field name="repo_id" />
-                                <field name="module_id" />
-                                <field name="migration_status" />
-                                <button
-                                    name="open_pull_request"
-                                    icon="fa-github"
-                                    type="object"
-                                    title="Open PR"
-                                    invisible="migration_status != 'ongoing_pr'"
-                                />
-                            </list>
-                        </field>
-                    </group>
+                    <field name="is_migration_project" invisible="1" />
+                    <field name="module_partner_ids">
+                        <list
+                            decoration-muted="migration_status == 'obsolete'"
+                            decoration-warning="migration_pr_state == 'need_fix'"
+                            decoration-info="migration_pr_state in ('need_reviewer', 'waiting_review')"
+                            default_order="repo_id, module_id"
+                        >
+                            <field name="repo_id" />
+                            <field name="module_id" />
+                            <field
+                                name="migration_status"
+                                widget="badge"
+                                decoration-success="migration_status == 'done'"
+                                decoration-info="migration_status == 'ongoing_pr'"
+                                decoration-warning="migration_status == 'port_commits'"
+                                decoration-danger="migration_status == 'todo'"
+                            />
+                            <field
+                                name="migration_pr_state"
+                                widget="badge"
+                                optional="show"
+                                decoration-success="migration_pr_state in ('approved', 'approved_internal', 'done')"
+                                decoration-primary="migration_pr_state in ('need_reviewer', 'waiting_review')"
+                                decoration-warning="migration_pr_state == 'need_fix'"
+                                decoration-danger="migration_pr_state in ('cancel', 'dead')"
+                            />
+                            <field
+                                name="missing_pr_todo_count"
+                                string="Missing PR"
+                                optional="hide"
+                            />
+                            <button
+                                name="open_pull_request"
+                                icon="fa-github"
+                                type="object"
+                                title="Open PR"
+                                invisible="migration_status != 'ongoing_pr'"
+                            />
+                            <button
+                                name="action_open_missing_pr"
+                                icon="fa-code-fork"
+                                type="object"
+                                title="Missing PR"
+                                invisible="not missing_pr_todo_count"
+                            />
+                        </list>
+                    </field>
                 </page>
             </page>
+        </field>
+    </record>
+
+    <record id="view_task_kanban" model="ir.ui.view">
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban" />
+        <field name="arch" type="xml">
+            <field name="subtask_count" position="after">
+                <field name="module_count" />
+            </field>
+            <xpath expr="//t[@t-name='card']//field[@name='tag_ids']" position="after">
+                <div
+                    class="d-flex align-items-center gap-2"
+                    invisible="not module_count"
+                >
+                    <field
+                        name="migration_health"
+                        widget="badge"
+                        decoration-success="migration_health == 'done'"
+                        decoration-info="migration_health == 'ongoing'"
+                        decoration-primary="migration_health == 'review'"
+                        decoration-warning="migration_health == 'to_fix'"
+                        decoration-danger="migration_health == 'blocked'"
+                    />
+                    <field
+                        name="module_done_count"
+                        widget="progressbar"
+                        options="{'max_value': 'module_count'}"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_kanban_migration" model="ir.ui.view">
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban" />
+        <field name="mode">primary</field>
+        <field name="priority" eval="999" />
+        <field name="arch" type="xml">
+            <progressbar position="replace">
+                <progressbar
+                    field="migration_health"
+                    colors='{"done": "success", "ongoing": "info", "review": "primary", "to_fix": "warning", "blocked": "danger"}'
+                />
+            </progressbar>
+        </field>
+    </record>
+
+    <record id="view_task_tree2" model="ir.ui.view">
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2" />
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="module_count" column_invisible="1" />
+                <field
+                    name="migration_health"
+                    widget="badge"
+                    optional="show"
+                    decoration-success="migration_health == 'done'"
+                    decoration-info="migration_health == 'ongoing'"
+                    decoration-primary="migration_health == 'review'"
+                    decoration-warning="migration_health == 'to_fix'"
+                    decoration-danger="migration_health == 'blocked'"
+                />
+                <field
+                    name="module_done_count"
+                    string="Modules"
+                    widget="progressbar"
+                    options="{'max_value': 'module_count'}"
+                    invisible="not module_count"
+                    optional="show"
+                />
+                <field
+                    name="migration_pr_count"
+                    string="Pull Requests"
+                    widget="migration_pr_bar"
+                    optional="hide"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_task_search_form" model="ir.ui.view">
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form" />
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter
+                    name="migration_blocked"
+                    string="Blocked Migration"
+                    domain="[('migration_health', '=', 'blocked')]"
+                />
+                <filter
+                    name="migration_to_fix"
+                    string="Migration PR to Fix"
+                    domain="[('migration_health', '=', 'to_fix')]"
+                />
+                <filter
+                    name="migration_review"
+                    string="Migration in Review"
+                    domain="[('migration_health', '=', 'review')]"
+                />
+                <filter
+                    name="migration_not_done"
+                    string="Migration not Done"
+                    domain="[('migration_health', 'in', ('ongoing', 'review', 'to_fix', 'blocked'))]"
+                />
+                <separator />
+                <filter
+                    name="migration_ongoing_pr"
+                    string="Ongoing Migration PR"
+                    domain="[('module_partner_ids.migration_status', '=', 'ongoing_pr')]"
+                />
+                <filter
+                    name="migration_port_commits"
+                    string="Missing Commits"
+                    domain="[('module_partner_ids.migration_status', '=', 'port_commits')]"
+                />
+                <separator />
+            </filter>
+            <filter name="stage" position="after">
+                <filter
+                    name="group_by_migration_health"
+                    string="Migration Health"
+                    context="{'group_by': 'migration_health'}"
+                />
+            </filter>
         </field>
     </record>
 </odoo>

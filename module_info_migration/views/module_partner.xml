@@ -11,44 +11,118 @@
                     statusbar_visible="todo,planned,ongoing_pr,done"
                 />
             </header>
+            <group name="header" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="open_task"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks"
+                        invisible="not task_ids"
+                    >
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Tasks</span>
+                        </div>
+                    </button>
+                    <button
+                        name="action_open_migration_pr"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-github"
+                        invisible="not migration_pr_ids"
+                    >
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Migration PR</span>
+                            <field
+                                name="migration_pr_state"
+                                class="o_stat_value"
+                                readonly="1"
+                            />
+                        </div>
+                    </button>
+                    <button
+                        name="action_open_missing_pr"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-code-fork"
+                        invisible="not missing_pr_ids"
+                    >
+                        <field
+                            name="missing_pr_todo_count"
+                            widget="statinfo"
+                            string="Missing PR to process"
+                        />
+                    </button>
+                </div>
+            </group>
             <group name="header" position="after">
-                <group name="todo">
-                    <field name="task_ids" nolabel="1" colspan="2" />
-                    <field name="missing_commit_html" nolabel="1" colspan="2" />
-                    <field name="missing_pr_ids" nolabel="1" colspan="2">
-                        <list>
-                            <field name="pr_id" />
-                            <field name="title" />
-                            <field name="url" widget="url" />
-                            <field name="missing_commits" />
-                            <field name="state" />
-                            <button
-                                name="set_to_analyse"
-                                type="object"
-                                title="To Analyse"
-                                class="btn-secondary fa fa-list"
-                            />
-                            <button
-                                name="set_todo"
-                                type="object"
-                                title="Todo"
-                                class="btn-primary fa fa-calendar"
-                            />
-                            <button
-                                name="set_ignore"
-                                type="object"
-                                title="Ignore"
-                                class="btn-danger fa fa-trash"
-                            />
-                            <button
-                                name="set_useless"
-                                type="object"
-                                title="Useless"
-                                class="btn-warning fa fa-trash"
-                            />
-                        </list>
-                    </field>
-                </group>
+                <notebook>
+                    <page name="tasks" string="Tasks">
+                        <field name="task_ids" />
+                    </page>
+                    <page
+                        name="missing_pr"
+                        string="Missing PR"
+                        invisible="not missing_pr_ids"
+                    >
+                        <field name="missing_pr_ids">
+                            <list
+                                decoration-muted="state in ('ignore', 'useless')"
+                                default_order="state, pr_id"
+                            >
+                                <field name="pr_id" />
+                                <field name="title" />
+                                <field name="url" widget="url" />
+                                <field name="missing_commits" optional="hide" />
+                                <field
+                                    name="state"
+                                    widget="badge"
+                                    decoration-warning="state == 'to_analyse'"
+                                    decoration-info="state == 'todo'"
+                                />
+                                <button
+                                    name="set_to_analyse"
+                                    type="object"
+                                    string="To Analyse"
+                                    icon="fa-search"
+                                    class="btn-link"
+                                    invisible="state == 'to_analyse'"
+                                />
+                                <button
+                                    name="set_todo"
+                                    type="object"
+                                    string="Todo"
+                                    icon="fa-calendar"
+                                    class="btn-link"
+                                    invisible="state == 'todo'"
+                                />
+                                <button
+                                    name="set_ignore"
+                                    type="object"
+                                    string="Drop"
+                                    icon="fa-ban"
+                                    class="btn-link text-danger"
+                                    invisible="state == 'ignore'"
+                                />
+                                <button
+                                    name="set_useless"
+                                    type="object"
+                                    string="Useless"
+                                    icon="fa-eraser"
+                                    class="btn-link text-warning"
+                                    invisible="state == 'useless'"
+                                />
+                            </list>
+                        </field>
+                    </page>
+                    <page
+                        name="commit_without_pr"
+                        string="Commits without PR"
+                        invisible="not missing_commit_html"
+                    >
+                        <field name="missing_commit_html" readonly="1" />
+                    </page>
+                </notebook>
             </group>
         </field>
     </record>
@@ -57,8 +131,20 @@
         <field name="model">module.partner</field>
         <field name="inherit_id" ref="module_info_partner.module_partner_tree_view" />
         <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute
+                    name="decoration-muted"
+                >migration_status == 'obsolete'</attribute>
+            </list>
             <field name="version_id" position="after">
-                <field name="migration_status" />
+                <field
+                    name="migration_status"
+                    widget="badge"
+                    decoration-success="migration_status == 'done'"
+                    decoration-info="migration_status == 'ongoing_pr'"
+                    decoration-warning="migration_status == 'port_commits'"
+                    decoration-danger="migration_status == 'todo'"
+                />
                 <button
                     name="open_pull_request"
                     icon="fa-github"
@@ -66,6 +152,8 @@
                     title="Open PR"
                     invisible="migration_status != 'ongoing_pr'"
                 />
+                <field name="migration_pr_state" widget="badge" optional="hide" />
+                <field name="missing_pr_todo_count" optional="hide" />
                 <field name="task_ids" widget="many2many_tags" />
                 <button
                     name="open_task"
@@ -83,6 +171,7 @@
         <field name="inherit_id" ref="module_info_partner.module_partner_search_view" />
         <field name="arch" type="xml">
             <field name="version_id" position="after">
+                <field name="task_ids" />
                 <filter
                     name="migrated"
                     string="Migrated"
@@ -93,6 +182,27 @@
                     string="To Plan"
                     domain="[('task_ids', '=', False), ('migration_status', '!=', 'done')]"
                 />
+                <separator />
+                <filter
+                    name="remaining"
+                    string="Remaining"
+                    domain="[('migration_status', 'in', ('todo', 'planned', 'ongoing_pr', 'port_commits'))]"
+                />
+                <filter
+                    name="ongoing_pr"
+                    string="Ongoing PR"
+                    domain="[('migration_status', '=', 'ongoing_pr')]"
+                />
+                <filter
+                    name="port_commits"
+                    string="Missing Commits"
+                    domain="[('migration_status', '=', 'port_commits')]"
+                />
+                <filter
+                    name="hide_obsolete"
+                    string="Hide Obsolete"
+                    domain="[('migration_status', '!=', 'obsolete')]"
+                />
             </field>
             <filter name="module" position="after">
                 <filter
@@ -100,6 +210,11 @@
                     name="migration"
                     domain="[]"
                     context="{'group_by':'migration_status'}"
+                />
+                <filter
+                    string="Task"
+                    name="group_by_task"
+                    context="{'group_by':'task_ids'}"
                 />
             </filter>
         </field>
