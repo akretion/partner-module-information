@@ -1,0 +1,166 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* module_info_migration_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 18:31+0000\n"
+"PO-Revision-Date: 2026-12-01 18:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "All migration projects"
+msgstr "Tous les projets de migration"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "Approved, to check and merge"
+msgstr "Approuvées, à vérifier et merger"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Assigned to you, without open PR"
+msgstr "Assignés, sans PR ouverte"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Author"
+msgstr "Auteur"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Avatar"
+msgstr "Avatar"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Back to my work"
+msgstr "Revenir à mon travail"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "Fix, finish or follow"
+msgstr "À corriger, terminer ou suivre"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Last update"
+msgstr "Dernière mise à jour"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Me"
+msgstr "Moi"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Modules to migrate"
+msgstr "Modules à migrer"
+
+#. module: module_info_migration_dashboard
+#: model:ir.actions.client,name:module_info_migration_dashboard.action_migration_dashboard
+#: model:ir.ui.menu,name:module_info_migration_dashboard.menu_migration_dashboard
+#: model_terms:ir.ui.view,arch_db:module_info_migration_dashboard.edit_project
+msgid "My Work"
+msgstr "Mon travail"
+
+#. module: module_info_migration_dashboard
+#. odoo-python
+#: code:addons/module_info_migration_dashboard/models/project_project.py:0
+msgid "My Work - %s"
+msgstr "Mon travail - %s"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "My pull requests"
+msgstr "Mes pull requests"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "My work"
+msgstr "Mon travail"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Nothing to do"
+msgstr "Rien à faire"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Open in Odoo"
+msgstr "Ouvrir dans Odoo"
+
+#. module: module_info_migration_dashboard
+#: model:ir.model,name:module_info_migration_dashboard.model_project_project
+msgid "Project"
+msgstr "Projet"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "To merge"
+msgstr "À merger"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "To review"
+msgstr "À relire"
+
+#. module: module_info_migration_dashboard
+#: model:ir.model,name:module_info_migration_dashboard.model_res_users
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Waiting for"
+msgstr "En attente de"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.esm.js:0
+msgid "Waiting for your review"
+msgstr "En attente de ta review"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "Work of"
+msgstr "Travail de"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "d"
+msgstr "j"
+
+#. module: module_info_migration_dashboard
+#. odoo-javascript
+#: code:addons/module_info_migration_dashboard/static/src/migration_dashboard/migration_dashboard.xml:0
+msgid "item(s) to handle on migration projects"
+msgstr "élément(s) à traiter sur les projets de migration"

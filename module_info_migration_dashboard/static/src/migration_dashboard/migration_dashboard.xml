@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright (C) 2026 Akretion (<http://www.akretion.com>).
+@author Kévin Roche <kevin.roche@akretion.com>
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="module_info_migration_dashboard.MigrationDashboard">
+        <div class="o_action o_migration_dashboard h-100 overflow-auto">
+            <t t-set="data" t-value="state.data" />
+            <div class="o_migration_dashboard_content container-fluid py-3 px-4">
+                <div
+                    class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4"
+                >
+                    <div class="d-flex align-items-center gap-3">
+                        <img
+                            class="o_migration_dashboard_avatar rounded-circle"
+                            t-att-src="avatarUrl(data.user.id)"
+                            alt="Avatar"
+                        />
+                        <div>
+                            <div class="fs-4 fw-bold">
+                                <t t-if="isMe">My work</t>
+                                <t t-else="">Work of <t t-esc="data.user.name" /></t>
+                            </div>
+                            <div class="text-muted">
+                                <t
+                                t-esc="totalCount"
+                            /> item(s) to handle on migration projects
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <select
+                            class="form-select w-auto o_migration_dashboard_select"
+                            t-on-change="onProjectChange"
+                        >
+                            <option
+                                value=""
+                                t-att-selected="!state.projectId"
+                            >All migration projects</option>
+                            <t
+                                t-foreach="data.projects"
+                                t-as="project"
+                                t-key="project.id"
+                            >
+                                <option
+                                    t-att-value="project.id"
+                                    t-att-selected="project.id === state.projectId"
+                                    t-esc="project.name"
+                                />
+                            </t>
+                        </select>
+                        <select
+                            class="form-select w-auto o_migration_dashboard_select"
+                            t-on-change="onUserChange"
+                        >
+                            <t t-foreach="data.users" t-as="u" t-key="u.id">
+                                <option
+                                    t-att-value="u.id"
+                                    t-att-selected="u.id === state.userId"
+                                    t-esc="u.name"
+                                />
+                            </t>
+                        </select>
+                        <button
+                            t-if="!isMe"
+                            class="btn btn-light"
+                            t-on-click="showMe"
+                            title="Back to my work"
+                        >
+                            <i class="fa fa-user me-1" />Me
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <t t-foreach="data.sections" t-as="section" t-key="section.key">
+                        <t t-set="info" t-value="sectionInfo[section.key]" />
+                        <div class="col-12 col-md-6 col-xxl-3">
+                            <div
+                                t-attf-class="o_migration_dashboard_column o_migration_{{ section.key }} card h-100"
+                            >
+                                <div
+                                    class="card-header bg-transparent d-flex align-items-center gap-2"
+                                    t-att-class="{'cursor-pointer': section.count}"
+                                    t-on-click="() => this.openPullRequests(section.pr_ids, info.label)"
+                                >
+                                    <i t-attf-class="fa {{ info.icon }}" />
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold" t-esc="info.label" />
+                                        <div
+                                            class="small text-muted"
+                                            t-esc="info.hint"
+                                        />
+                                    </div>
+                                    <span
+                                        class="o_migration_dashboard_count"
+                                        t-esc="section.count"
+                                    />
+                                </div>
+                                <div class="card-body p-2">
+                                    <div
+                                        t-if="!section.count"
+                                        class="text-center text-muted small py-4"
+                                    >
+                                        <i
+                                        class="fa fa-check fa-2x d-block mb-2 opacity-50"
+                                    />
+                                        Nothing to do
+                                    </div>
+                                    <t
+                                        t-foreach="section.groups"
+                                        t-as="group"
+                                        t-key="group.project.id"
+                                    >
+                                        <div
+                                            class="o_migration_dashboard_group text-muted small fw-bold text-uppercase mt-2 mb-1 px-1"
+                                            t-esc="group.project.name"
+                                        />
+                                        <t
+                                            t-foreach="group.items"
+                                            t-as="pr"
+                                            t-key="pr.id"
+                                        >
+                                            <t
+                                                t-call="module_info_migration_dashboard.MigrationDashboardPr"
+                                            >
+                                                <t
+                                                    t-set="showAuthor"
+                                                    t-value="section.key !== 'author'"
+                                                />
+                                            </t>
+                                        </t>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <div class="col-12 col-md-6 col-xxl-3">
+                        <div
+                            class="o_migration_dashboard_column o_migration_modules card h-100"
+                        >
+                            <div
+                                class="card-header bg-transparent d-flex align-items-center gap-2"
+                            >
+                                <i class="fa fa-cubes" />
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold">Modules to migrate</div>
+                                    <div class="small text-muted">
+                                        Assigned to you, without open PR
+                                    </div>
+                                </div>
+                                <span
+                                    class="o_migration_dashboard_count"
+                                    t-esc="data.modules.count"
+                                />
+                            </div>
+                            <div class="card-body p-2">
+                                <div
+                                    t-if="!data.modules.count"
+                                    class="text-center text-muted small py-4"
+                                >
+                                    <i
+                                    class="fa fa-check fa-2x d-block mb-2 opacity-50"
+                                />
+                                    Nothing to do
+                                </div>
+                                <t
+                                    t-foreach="data.modules.groups"
+                                    t-as="group"
+                                    t-key="group.task.id"
+                                >
+                                    <div
+                                        class="o_migration_dashboard_group text-muted small fw-bold text-uppercase mt-2 mb-1 px-1"
+                                        t-esc="group.project.name"
+                                    />
+                                    <div class="o_migration_dashboard_card card mb-2">
+                                        <div class="card-body p-2">
+                                            <a
+                                                href="#"
+                                                class="fw-bold d-block mb-1"
+                                                t-on-click.prevent="() => this.openRecord('project.task', group.task.id)"
+                                                t-esc="group.task.name"
+                                            />
+                                            <t
+                                                t-foreach="group.items"
+                                                t-as="module"
+                                                t-key="module.id"
+                                            >
+                                                <div
+                                                    class="d-flex align-items-center justify-content-between gap-2 py-1 border-top"
+                                                >
+                                                    <a
+                                                        href="#"
+                                                        class="text-truncate"
+                                                        t-att-title="module.repo"
+                                                        t-on-click.prevent="() => this.openRecord('module.partner', module.id)"
+                                                        t-esc="module.name"
+                                                    />
+                                                    <span
+                                                        t-attf-class="badge rounded-pill {{ statusBadgeClass(module.status) }}"
+                                                        t-esc="module.status_label"
+                                                    />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="module_info_migration_dashboard.MigrationDashboardPr">
+        <div
+            t-attf-class="o_migration_dashboard_card o_migration_pr_{{ pr.state }} card mb-2"
+        >
+            <div class="card-body p-2">
+                <div class="d-flex align-items-start gap-2">
+                    <a
+                        href="#"
+                        class="fw-bold flex-grow-1 o_migration_dashboard_title"
+                        t-att-title="pr.title"
+                        t-on-click.prevent="() => this.openUrl(pr.url)"
+                        t-esc="pr.title"
+                    />
+                    <button
+                        class="btn btn-link btn-sm p-0 text-muted"
+                        title="Open in Odoo"
+                        t-on-click="() => this.openRecord('pull.request', pr.id)"
+                    >
+                        <i class="fa fa-external-link" />
+                    </button>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
+                    <span
+                        t-attf-class="badge rounded-pill {{ prBadgeClass(pr.state) }}"
+                        t-esc="pr.state_label"
+                    />
+                    <span
+                        t-attf-class="small {{ pr.stale ? 'text-danger fw-bold' : 'text-muted' }}"
+                        title="Last update"
+                    >
+                        <i class="fa fa-clock-o me-1" /><t t-esc="pr.days" /> d
+                    </span>
+                </div>
+                <div t-if="pr.modules.length" class="d-flex flex-wrap gap-1 mt-1">
+                    <t t-foreach="pr.modules" t-as="module" t-key="module">
+                        <span class="o_migration_dashboard_chip small" t-esc="module" />
+                    </t>
+                </div>
+                <div
+                    class="d-flex align-items-center justify-content-between gap-2 mt-2 small text-muted"
+                >
+                    <a
+                        t-if="pr.task"
+                        href="#"
+                        class="text-truncate text-muted"
+                        t-on-click.prevent="() => this.openRecord('project.task', pr.task.id)"
+                    >
+                        <i class="fa fa-tasks me-1" />
+                        <t t-esc="pr.task.name" />
+                    </a>
+                    <span t-else="" />
+                    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                        <t t-if="showAuthor">
+                            <img
+                                t-if="pr.author.id"
+                                class="o_migration_dashboard_avatar_xs rounded-circle"
+                                t-att-src="avatarUrl(pr.author.id)"
+                                t-att-title="pr.author.name"
+                                alt="Author"
+                            />
+                            <span t-elif="pr.author.name" t-esc="pr.author.name" />
+                        </t>
+                    </div>
+                </div>
+                <div t-if="pr.waiting_reviewers.length" class="small text-muted mt-1">
+                    <i class="fa fa-hourglass-half me-1" />Waiting for
+                    <t t-esc="pr.waiting_reviewers.join(', ')" />
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
