@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright (C) 2026 Akretion (<http://www.akretion.com>).
+@author Kévin Roche <kevin.roche@akretion.com>
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_migration_dashboard" model="ir.actions.client">
+        <field name="name">My Work</field>
+        <field name="tag">module_info_migration_dashboard.migration_dashboard</field>
+    </record>
+
+    <menuitem
+        id="menu_migration_dashboard"
+        parent="module_info_partner.module_info_menu_root"
+        sequence="0"
+        name="My Work"
+        action="action_migration_dashboard"
+    />
+</odoo>
