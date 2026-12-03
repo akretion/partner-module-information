@@ -23,13 +23,20 @@
 
             <xpath expr="//div[@id='project_box']" position="inside">
                 <div invisible="not target_odoo_version_id">
-                    <a name="get_action_migration_tree" type="object">
+                    <a
+                        name="get_action_migration_tree"
+                        type="object"
+                        class="text-decoration-none"
+                    >
                         <span>Migration
-                            <t t-esc="record.target_odoo_version_id.value" />:
-                            <t t-esc="record.migrated_module_nbr.value" /> /
-                            <t t-esc="record.module_nbr.value" />
+                            <t t-out="record.target_odoo_version_id.value" />
                         </span>
                     </a>
+                    <field
+                        name="migrated_module_nbr"
+                        widget="progressbar"
+                        options="{'max_value': 'module_nbr'}"
+                    />
                 </div>
             </xpath>
         </field>

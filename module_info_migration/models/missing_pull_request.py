@@ -42,7 +42,7 @@ class MissingPullRequest(models.Model):
         index=True,
     )
     module_ids = fields.Many2many(
-        comodel_name="module.module",
+        comodel_name="module.information",
         string="Module",
         related="pr_id.module_ids",
         index=True,
