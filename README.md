@@ -36,6 +36,7 @@ addon | version | maintainers | summary
 [module_info_import](module_info_import/) | 18.0.1.0.0 |  | Get information about modules from akretion/odoo-module-tracker
 [module_info_import_odoo_repository](module_info_import_odoo_repository/) | 18.0.1.0.0 |  | Get information about modules from akretion/odoo-module-tracker
 [module_info_migration](module_info_migration/) | 18.0.1.0.0 |  | Module Info Migration
+[module_info_migration_dashboard](module_info_migration_dashboard/) | 18.0.1.0.0 | <a href='https://github.com/Kev-Roche'><img src='https://github.com/Kev-Roche.png' width='32' height='32' style='border-radius:50%;' alt='Kev-Roche'/></a> | My work on migration projects: my PR, PR to review, to merge and modules to migrate
 [module_info_partner](module_info_partner/) | 18.0.1.0.0 |  | Information about odoo modules used by your partners
 [module_info_pull_request](module_info_pull_request/) | 18.0.1.0.0 |  | Information about Pull Request state on modules
 [module_info_pull_request_migration](module_info_pull_request_migration/) | 18.0.1.0.0 |  | Link pull request to migration task
