@@ -1,42 +1,6 @@
 from odoo.addons.base.tests.common import BaseCommon
 
-
-class FakeGithubUser:
-    """Mimics a PyGithub NamedUser.
-
-    PyGithub implements value-based __eq__/__hash__ (keyed on the user URL),
-    so distinct instances of the same user are interchangeable: each review
-    carries its own NamedUser instance.
-    """
-
-    def __init__(self, login, ext_id):
-        self.id = ext_id
-        self.login = login
-        self.name = login
-        self.company = None
-
-    def __eq__(self, other):
-        if not isinstance(other, FakeGithubUser):
-            return NotImplemented
-        return (self.id, self.login) == (other.id, other.login)
-
-    def __hash__(self):
-        return hash((self.id, self.login))
-
-
-class FakeReview:
-    def __init__(self, user, state):
-        self.user = user
-        self.state = state
-
-
-class FakePullRequest:
-    def __init__(self, reviews, requested_reviewers=()):
-        self.requested_reviewers = list(requested_reviewers)
-        self._reviews = list(reviews)
-
-    def get_reviews(self):
-        return list(self._reviews)
+from .common import FakeGithubUser, FakePullRequest, FakeReview
 
 
 class TestReviewerInfo(BaseCommon):

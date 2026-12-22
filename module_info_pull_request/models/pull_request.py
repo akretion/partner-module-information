@@ -227,6 +227,7 @@ class PullRequest(models.Model):
             return bool(approved_by)
 
     def _prepare_update_pr(self, repo, pr):
+        self.env["github.user"]._get_or_create(pr.user)
         approved_by, refused_by, waiting_for = self._get_reviewer_info(pr)
         vals = {
             "date_updated": naive_dt(pr.updated_at),
