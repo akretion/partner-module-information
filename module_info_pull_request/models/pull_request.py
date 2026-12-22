@@ -195,10 +195,15 @@ class PullRequest(models.Model):
         for reviewer in pr.requested_reviewers:
             waiting_for.append(self.env["github.user"]._get_or_create(reviewer).id)
 
-        # get the last review of each user
+        # get the last decisive review of each user: a COMMENTED or PENDING
+        # review does not replace a previous APPROVED/CHANGES_REQUESTED one,
+        # and a DISMISSED review voids the user's previous decision
         user2review = {}
         for review in pr.get_reviews():
-            user2review[review.user] = review.state
+            if review.state == "DISMISSED":
+                user2review.pop(review.user, None)
+            elif review.state in ("APPROVED", "CHANGES_REQUESTED"):
+                user2review[review.user] = review.state
 
         approved_by = []
         refused_by = []
